@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobre los Códigos QR — Heichi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #e6e0ff; color: #3f2a5e; }
+    h1 { font-family: 'Playfair Display', serif; }
+    .card { background-color: #f4f0ff; border: 1px solid #c8b8f5; }
+    .divider { border-color: #c8b8f5; }
+    a { color: #7c5cbf; text-decoration: underline; text-underline-offset: 3px; }
+    a:hover { color: #3f2a5e; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-start py-16 px-6">
+
+  <main class="w-full max-w-xl flex flex-col gap-8">
+
+    <!-- Header -->
+    <div>
+      <p class="text-xs uppercase tracking-widest text-[#7c5cbf] mb-3">Heichi [並置]</p>
+      <h1 class="text-3xl leading-snug text-[#3f2a5e]">Sobre los Códigos QR<br>en sistemas.</h1>
+    </div>
+
+    <hr class="divider">
+
+    <!-- Body -->
+    <div class="flex flex-col gap-5 text-[0.97rem] leading-relaxed text-[#3f2a5e]">
+      <p>
+        Si estás aquí es muy probable que te hayas encontrado con un código QR en algún sistema, accesorio o juego que compraste o conseguiste.
+      </p>
+      <p>
+        Hola, soy Diego, en línea soy PowerPC o PwrPC. ¡Enhorabuena! Te encontraste con alguna consola o juego de mi colección. Hosteo este sitio con el simple motivo de preservar mi historia y compartirla con el mundo — colecciono todo tipo de artículos relacionados a videojuegos y otras cosas similares.
+      </p>
+      <p>
+        Empecé a jugar en 2009. Mi primera consola fue un Nintendo Wii. Si tienes una Wii de color negro y tiene la etiqueta, es muy probable que sea la Wii que tuve en mi infancia (¡disfrútala!). Ese fue el génesis de mi historia como jugador. Con el tiempo fui consiguiendo más sistemas y juegos; tenía — o aún tengo — una colección bastante grande de más de 16 sistemas. Empecé con este sitio a mis 15 años, esto lo escribo a los 16. El objetivo principal es preservar y documentar mi experiencia y amor hacia el mundo de los videojuegos durante años.
+      </p>
+    </div>
+
+    <!-- Contact card -->
+    <div class="card rounded-xl p-6 flex flex-col gap-3">
+      <p class="text-xs uppercase tracking-widest text-[#7c5cbf]">Contacto</p>
+      <p class="text-sm text-[#3f2a5e] leading-relaxed">
+        En caso de que aún me encuentre vivo, puedes intentar contactarme.
+      </p>
+      <div class="flex flex-col gap-1 mt-1">
+        <a href="mailto:Bl0cky@icloud.com">Bl0cky@icloud.com</a>
+        <span class="text-[0.95rem]">+591 75274521</span>
+        <span class="text-xs text-[#7c5cbf] mt-1">Número telefónico de Bolivia — última actualización el 18.04.2025</span>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <p class="text-xs text-[#7c5cbf] text-center pb-4">
+      <a href="https://www.heichi.org" style="text-decoration:none;">← heichi.org</a>
+    </p>
+
+  </main>
+
+</body>
+</html>
