@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es-BO">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Archipiélago: siete tiempos, de la puna a la Amazonía (demo)</title>
+<meta name="description" content="Demo de un restaurante inventado de alta cocina boliviana. Mira el menú y arma una reserva.">
+<meta name="theme-color" content="#CBD1D3">
+<link rel="icon" href="platos/salar.svg" type="image/svg+xml">
+<link rel="preload" href="fuentes/antic-didone-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<p class="aviso">Demo de Heichi. El restaurante, los platos y los precios son inventados. <a href="../../comisiones.html#demos">Volver a Heichi</a></p>
+
+<main>
+  <header class="portada">
+    <nav aria-label="Principal"><a href="#tiempo-1">Menú</a><a href="#visita">Dónde</a><a href="#reserva">Reservar</a></nav>
+    <ol class="islas" aria-label="Los siete tiempos, según su altura">
+      <li><a href="#tiempo-1"><img src="platos/puna.svg" alt="" width="400" height="420"><span>4.000<i> m</i></span></a></li>
+      <li><a href="#tiempo-2"><img src="platos/lago.svg" alt="" width="400" height="420"><span>3.810<i> m</i></span></a></li>
+      <li><a href="#tiempo-3"><img src="platos/salar.svg" alt="" width="400" height="420"><span>3.660<i> m</i></span></a></li>
+      <li><a href="#tiempo-4"><img src="platos/valle.svg" alt="" width="400" height="420"><span>2.560<i> m</i></span></a></li>
+      <li><a href="#tiempo-5"><img src="platos/vina.svg" alt="" width="400" height="420"><span>1.850<i> m</i></span></a></li>
+      <li><a href="#tiempo-6"><img src="platos/yungas.svg" alt="" width="400" height="420"><span>1.700<i> m</i></span></a></li>
+      <li><a href="#tiempo-7"><img src="platos/amazonia.svg" alt="" width="400" height="420"><span>150<i> m</i></span></a></li>
+    </ol>
+    <div class="presenta">
+      <h1>Archipiélago</h1>
+      <p>Los pueblos andinos cultivaban en varias alturas a la vez, como islas de un mismo reino. Nuestro menú las recorre en una noche, de la puna a la Amazonía.</p>
+    </div>
+  </header>
+
+  <section class="estrato puna" id="tiempo-1" data-altura="4000"><img src="platos/puna.svg" alt="Papas nativas moradas, amarillas y rosadas sobre ceniza de quinua" width="400" height="420">
+    <div><p class="lugar">La puna</p><h2>Papas enterradas</h2><p>Siete papas nativas cocidas bajo tierra caliente. Ceniza de quinua, queso de oveja y muña.</p></div></section>
+  <section class="estrato lago" id="tiempo-2" data-altura="3810"><img src="platos/lago.svg" alt="Lonjas de trucha curada en caldo claro, con oca y hierbas" width="400" height="420">
+    <div><p class="lugar">El lago Titicaca</p><h2>Trucha en su orilla</h2><p>Curada doce horas y servida en caldo frío de hierbas, con oca encurtida.</p></div></section>
+  <section class="estrato salar" id="tiempo-3" data-altura="3660"><img src="platos/salar.svg" alt="Láminas de llama curada sobre un suelo de sal en hexágonos" width="400" height="420">
+    <div><p class="lugar">El salar de Uyuni</p><h2>Llama y sal</h2><p>Lomo curado cuarenta días bajo costra de sal. Yogur ahumado y grano de quinua tostado.</p></div></section>
+  <section class="estrato valle" id="tiempo-4" data-altura="2560"><img src="platos/valle.svg" alt="Granos de choclo con quesillo y aros de locoto en un plato de barro" width="400" height="420">
+    <div><p class="lugar">Los valles de Cochabamba</p><h2>Choclo, quesillo, locoto</h2><p>Tres cosas que ya eran perfectas juntas. Solo cuidamos que el choclo sea de esa mañana.</p></div></section>
+  <section class="estrato vina" id="tiempo-5" data-altura="1850"><img src="platos/vina.svg" alt="Gajos de durazno y uvas sobre una salsa de vino tinto" width="400" height="420">
+    <div><p class="lugar">Las viñas de Tarija</p><h2>Durazno y singani</h2><p>Fruta asada al sarmiento, uva helada y un velo de singani. Es el descanso del menú.</p></div></section>
+  <section class="estrato yungas" id="tiempo-6" data-altura="1700"><img src="platos/yungas.svg" alt="Ruedas de racacha asada sobre tierra de café, con palta" width="400" height="420">
+    <div><p class="lugar">Los Yungas</p><h2>Racacha y café</h2><p>Raíz asada en hoja de plátano, tierra de café de Coroico y palta apenas quemada.</p></div></section>
+  <section class="estrato amazonia" id="tiempo-7" data-altura="150"><img src="platos/amazonia.svg" alt="Dos bocados de cacao con castaña y crema de copoazú en un plato de madera" width="400" height="420">
+    <div><p class="lugar">La Amazonía</p><h2>Cacao silvestre</h2><p>Cacao del Beni sin azúcar añadida, castaña fresca y copoazú. Aquí termina la bajada.</p></div></section>
+
+  <section class="reserva" id="reserva" aria-labelledby="t-reserva">
+    <div><h2 id="t-reserva">Reserva tu mesa</h2><p>Hay una sola mesa larga, para catorce personas. Se sirve de martes a sábado y todos comen al mismo tiempo.</p></div>
+    <form id="formulario">
+      <fieldset class="dias"><legend>Noche</legend><div id="dias"></div></fieldset>
+      <fieldset><legend>Hora</legend><div class="opciones"><label><input type="radio" name="hora" value="19:30" checked><span>19:30</span></label><label><input type="radio" name="hora" value="21:45"><span>21:45</span></label></div></fieldset>
+      <fieldset><legend>Personas</legend><div class="contador"><button type="button" id="menos" aria-label="Quitar una persona">−</button><output id="personas" aria-live="polite">2</output><button type="button" id="mas" aria-label="Agregar una persona">+</button></div></fieldset>
+      <fieldset><legend>Bebida</legend><div class="opciones"><label><input type="radio" name="bebida" value="0" checked><span>Sin maridaje</span></label><label><input type="radio" name="bebida" value="480"><span>Vinos de altura, Bs 480</span></label><label><input type="radio" name="bebida" value="260"><span>Sin alcohol, Bs 260</span></label></div></fieldset>
+      <div class="cierre"><p id="resumen" aria-live="polite"></p><p class="total"><span id="total"></span></p><button type="submit">Pedir la reserva</button></div>
+      <p id="hecho" class="hecho" role="status"></p>
+    </form>
+    <noscript><p>Para reservar aquí hace falta activar JavaScript.</p></noscript>
+  </section>
+</main>
+<footer id="visita">
+  <p><strong>Archipiélago</strong><br>Calle Inventada 7, Sopocachi, La Paz</p>
+  <p>Menú de siete tiempos, Bs 890 por persona<br>Martes a sábado, 19:30 y 21:45</p>
+  <p>Si tienes una alergia, avísanos al reservar.<br>Podemos adaptar seis de los siete tiempos.</p>
+</footer>
+<p class="altimetro" id="altimetro" aria-hidden="true"></p>
+</body>
+</html>

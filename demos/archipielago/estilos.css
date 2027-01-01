@@ -1,0 +1,84 @@
+@font-face { font-family: "Antic Didone"; font-display: swap; src: url(fuentes/antic-didone-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Alegreya Sans"; font-weight: 400; font-display: swap; src: url(fuentes/alegreya-sans-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Alegreya Sans"; font-weight: 700; font-display: swap; src: url(fuentes/alegreya-sans-latin-700-normal.woff2) format("woff2"); }
+:root { --niebla: #CBD1D3; --roca: #202428; --borde: clamp(1.25rem, 5vw, 5.5rem); }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { font: 400 1.25rem/1.5 "Alegreya Sans", "Gill Sans", sans-serif; color: var(--roca); background: var(--niebla); }
+h1, h2, .altimetro, .total, .contador output { font-family: "Antic Didone", Didot, serif; font-weight: 400; line-height: 1; text-wrap: balance; }
+a { color: inherit; text-underline-offset: .2em; }
+img { display: block; max-width: 100%; height: auto; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.aviso { padding: .5rem var(--borde); background: var(--roca); color: #fff; font-size: 1rem; }
+
+.portada { position: relative; display: flex; flex-direction: column; min-height: calc(100svh - 2.5rem); overflow: hidden; }
+.portada nav { display: flex; justify-content: flex-end; gap: 2rem; padding: 1.5rem var(--borde) 0; }
+.portada nav a { text-decoration: none; }
+.portada nav a:hover { text-decoration: underline; }
+/* Cada isla está a su altura real: 4.000 m arriba, 0 m abajo. */
+.islas { --alto: min(58svh, 34rem); position: absolute; inset: 4.5rem var(--borde) auto; display: grid; grid-template-columns: repeat(7, 1fr); height: calc(var(--alto) + 9rem); padding: 0; list-style: none; }
+.islas li { translate: 0 calc(var(--alto) * var(--baja)); }
+.islas li:nth-child(1) { --baja: 0; } .islas li:nth-child(2) { --baja: .0475; } .islas li:nth-child(3) { --baja: .085; } .islas li:nth-child(4) { --baja: .36; } .islas li:nth-child(5) { --baja: .5375; } .islas li:nth-child(6) { --baja: .575; } .islas li:nth-child(7) { --baja: .9625; }
+.islas a { display: grid; justify-items: center; gap: .125rem; text-decoration: none; }
+.islas img { width: min(100%, 8.5rem); transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+.islas a:hover img { transform: translateY(-.5rem) rotate(8deg); }
+.islas i { font-style: normal; }
+.islas span { font-size: 1.0625rem; font-variant-numeric: tabular-nums; }
+.presenta { position: relative; margin-top: auto; padding: 0 var(--borde) 3rem; pointer-events: none; }
+.presenta h1 { font-size: clamp(3.4rem, 10.5vw, 10rem); letter-spacing: -.035em; margin-left: -.05em; }
+.presenta p { max-width: 31rem; margin-top: 1rem; }
+
+.estrato { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: center; gap: 2rem; min-height: 100svh; padding: 3rem 0 3rem var(--borde); overflow: hidden; }
+.estrato img { order: 2; justify-self: end; width: min(64vw, 118svh); max-width: none; margin-right: -9vw; }
+.lugar { margin-bottom: 1rem; }
+.estrato h2 { max-width: 7em; font-size: clamp(2.75rem, 5.6vw, 5.5rem); letter-spacing: -.02em; }
+.estrato h2 + p { max-width: 25rem; margin-top: 1.5rem; }
+.puna { background: #A9B0B0; } .lago { background: #123C4A; color: #EAF3EE; } .salar { background: #F4F1EF; color: #3A1118; } .valle { background: #E2A93B; color: #351607; }
+.vina { background: #5A1434; color: #FCE9E4; } .yungas { background: #1E5A3E; color: #F1F3D8; } .amazonia { background: #1C0F0A; color: #F0DEC2; }
+
+.altimetro { position: fixed; left: var(--borde); bottom: 1.75rem; font-size: 2rem; font-variant-numeric: tabular-nums; pointer-events: none; opacity: 0; transition: opacity .3s, color .3s; }
+.altimetro.visible { opacity: 1; }
+.altimetro.claro { color: #fff; } .altimetro.oscuro { color: var(--roca); }
+
+.reserva { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 3rem 5rem; padding: clamp(4rem, 10vw, 8rem) var(--borde); background: var(--niebla); }
+.reserva h2 { font-size: clamp(2.75rem, 5vw, 4.5rem); letter-spacing: -.02em; }
+.reserva h2 + p { max-width: 24rem; margin-top: 1.25rem; }
+fieldset { min-width: 0; margin: 0 0 2rem; padding: 0; border: 0; }
+legend { margin-bottom: .625rem; padding: 0; font-weight: 700; }
+#dias { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .5rem; }
+.opciones { display: flex; flex-wrap: wrap; gap: .5rem; }
+label { position: relative; cursor: pointer; }
+label input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+label span { display: block; padding: .625rem 1rem; border: 1px solid #6B7276; }
+#dias span { padding: .625rem .25rem; text-align: center; line-height: 1.15; }
+#dias b { display: block; font: 400 1.875rem/1.1 "Antic Didone", Didot, serif; }
+label:hover span { border-color: var(--roca); background: rgb(255 255 255 / .35); }
+input:checked + span { border-color: var(--roca); background: var(--roca); color: #fff; }
+input:focus-visible + span { outline: 2px solid var(--roca); outline-offset: 3px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.contador { display: inline-flex; align-items: center; border: 1px solid #6B7276; }
+.contador button { width: 3rem; height: 3rem; border: 0; background: none; font-size: 1.5rem; }
+.contador button:hover:enabled { background: rgb(255 255 255 / .5); }
+.contador button:disabled { opacity: .35; cursor: default; }
+.contador output { min-width: 3.5rem; font-size: 1.875rem; text-align: center; }
+.cierre { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: .5rem 2rem; padding-top: 1.75rem; border-top: 1px solid var(--roca); }
+.total { font-size: 3.25rem; white-space: nowrap; }
+.cierre button { grid-column: 1 / -1; margin-top: 1rem; padding: 1rem; border: 0; background: var(--roca); color: #fff; font-weight: 700; transition: background .2s; }
+.cierre button:hover { background: #5A1434; }
+.hecho { margin-top: 1rem; }
+
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2rem 4rem; padding: 3rem var(--borde); background: var(--roca); color: #E6E9EA; }
+
+@media (max-width: 760px) {
+  body { font-size: 1.125rem; }
+  .portada nav { justify-content: flex-start; gap: 1.5rem; }
+  .portada nav a { padding: .5rem 0; }
+  .islas { --alto: 34svh; inset-inline: .5rem; height: calc(var(--alto) + 5rem); }
+  .islas span { font-size: .8125rem; } .islas i { display: none; }
+  .estrato { grid-template-columns: 1fr; align-content: space-between; padding: 0 var(--borde) 5.5rem; }
+  .estrato img { order: 0; width: 116vw; margin: -14vw -34vw 0 0; }
+  .reserva { grid-template-columns: 1fr; }
+  .altimetro { bottom: 1.25rem; font-size: 1.625rem; }
+  .cierre { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }

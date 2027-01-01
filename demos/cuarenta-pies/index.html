@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es-BO">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Cuarenta Pies: importaciones a Bolivia (demo)</title>
+<meta name="description" content="Demo de una importadora inventada. Cotiza el costo de traer tu carga y rastrea un envío.">
+<meta name="theme-color" content="#F4B81C">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="preload" href="fuentes/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<p class="aviso">Demo de Heichi. La empresa, los envíos y las tarifas son inventados. <a href="../../comisiones.html#demos">Volver a Heichi</a></p>
+<header class="cabecera">
+  <a class="marca" href="#inicio">Cuarenta Pies</a>
+  <nav aria-label="Principal"><a href="#cotizar">Cotizar</a><a href="#rastrear">Rastrear</a><a href="#oficina">Oficina</a></nav>
+</header>
+
+<main id="inicio">
+  <div class="grua" aria-hidden="true"><i></i><i></i></div>
+  <section class="contenedor amarillo principal">
+    <div class="lado">
+      <h1>Bolivia no tiene mar. Tu carga llega igual.</h1>
+      <p>Compramos, embarcamos y despachamos por ti, desde la fábrica hasta tu almacén.</p>
+      <a class="boton" href="#cotizar">Cotizar mi carga</a>
+    </div>
+    <div class="puertas" aria-hidden="true">
+      <p>CUPU<br>404040 <b>7</b><br>45G1</p>
+      <table><tbody><tr><th>MAX. GROSS</th><td>30.480 KG</td></tr><tr><th>TARE</th><td>3.900 KG</td></tr><tr><th>NET</th><td>26.580 KG</td></tr><tr><th>CU. CAP.</th><td>76,3 CU.M</td></tr></tbody></table>
+      <span class="barra"></span><span class="barra"></span>
+    </div>
+  </section>
+
+  <section class="contenedor blanco" id="cotizar" aria-labelledby="t-cotizar">
+    <div class="lado">
+      <h2 id="t-cotizar">¿Cuánto cuesta traerlo?</h2>
+      <form id="cotizador">
+        <div class="campos">
+          <label>Qué traes<select name="tipo"><option value="5">Maquinaria</option><option value="10" selected>Repuestos</option><option value="15">Electrodomésticos</option><option value="20">Muebles</option></select></label>
+          <label>Valor de compra, en USD<input name="valor" type="number" inputmode="numeric" min="100" max="500000" step="1" value="12000" required></label>
+          <label class="ancho">Espacio que ocupa: <output id="m3">18 m³</output><input name="volumen" type="range" min="1" max="76" value="18"></label>
+          <fieldset class="ancho"><legend>Cómo viaja</legend><label><input type="radio" name="via" value="mar" checked><span>Por mar, hasta Arica</span></label><label><input type="radio" name="via" value="aire"><span>Por aire, hasta El Alto</span></label></fieldset>
+        </div>
+        <div class="resultado">
+          <div class="corte" aria-hidden="true"><div id="cajas"></div></div>
+          <p id="ocupa"></p>
+          <dl id="cuenta"></dl>
+          <p class="total"><span>Puesto en La Paz</span> <strong id="total" aria-live="polite"></strong></p>
+          <p class="letra-chica" id="tiempo"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="contenedor verde" id="rastrear" aria-labelledby="t-rastrear">
+    <div class="lado">
+      <div class="busca">
+        <h2 id="t-rastrear">¿Dónde está mi carga?</h2>
+        <form id="rastreo"><label for="codigo">Código de envío</label><div><input id="codigo" type="text" maxlength="7" autocomplete="off" spellcheck="false" placeholder="CP-1840"><button class="boton" type="submit">Buscar</button></div></form>
+        <p>Prueba con <button type="button" data-codigo="CP-1840">CP-1840</button>, <button type="button" data-codigo="CP-2207">CP-2207</button> o <button type="button" data-codigo="CP-3015">CP-3015</button>.</p>
+      </div>
+      <div class="ruta"><p id="estado" role="status"></p><ol id="paradas"></ol></div>
+    </div>
+  </section>
+
+  <section class="contenedor rojo" id="oficina" aria-labelledby="t-oficina">
+    <div class="lado">
+      <h2 id="t-oficina">Lo que hacemos por ti</h2>
+      <ul class="tareas"><li><h3>Comprar</h3><p>Hablamos con la fábrica, pedimos muestras y revisamos antes de pagar.</p></li><li><h3>Embarcar</h3><p>Juntamos cargas pequeñas para que no pagues un contenedor vacío.</p></li><li><h3>Despachar</h3><p>Preparamos los documentos de aduana y te avisamos cada cambio.</p></li></ul>
+      <p class="direccion">Avenida Inventada 40, El Alto. Lunes a viernes, de 8:30 a 18:00.</p>
+    </div>
+  </section>
+</main>
+</body>
+</html>

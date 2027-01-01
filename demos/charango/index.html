@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es-BO">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Wara Siles, charango (demo)</title>
+<meta name="description" content="Demo de un sitio personal inventado. Rasguea el charango de la portada y mira fechas y clases.">
+<meta name="theme-color" content="#B80F4A">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="preload" href="fuentes/bowlby-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<p class="aviso">Demo de Heichi. Wara Siles es un personaje inventado, igual que sus fechas y precios. <a href="../../comisiones.html#demos">Volver a Heichi</a></p>
+<main>
+  <section class="portada">
+    <div class="nombre"><h1>Wara Siles</h1><p>Toco charango, lo enseño y a veces lo dejo solo para que lo toques tú.</p></div>
+    <div class="instrumento" id="instrumento">
+      <svg viewBox="0 0 1240 400" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="Un charango. Sus cuerdas suenan al pasar el dedo o el puntero.">
+        <image href="charango.svg" width="1240" height="400"/>
+        <g id="cuerdas"></g><g id="dedos"></g>
+      </svg>
+    </div>
+    <div class="mandos">
+      <div class="acordes" role="group" aria-label="Acorde"><button type="button" data-acorde="Lam" aria-pressed="true">La menor</button><button type="button" data-acorde="Do" aria-pressed="false">Do</button><button type="button" data-acorde="Fa" aria-pressed="false">Fa</button><button type="button" data-acorde="Sol" aria-pressed="false">Sol</button><button type="button" data-acorde="Mi7" aria-pressed="false">Mi 7</button></div>
+      <button type="button" class="tocar" id="tocar">Tocar un huayño</button>
+      <p id="ayuda">Toca las cuerdas para empezar. Con teclado: 1 a 5 cambian el acorde y la barra espaciadora rasguea.</p>
+    </div>
+  </section>
+  <div class="aguayo" aria-hidden="true"></div>
+  <section class="fechas" aria-labelledby="t-fechas"><h2 id="t-fechas">Dónde toco</h2><ul id="fechas"></ul></section>
+  <section class="clases" aria-labelledby="t-clases">
+    <div><h2 id="t-clases">Clases</h2><p>Una hora por semana, en mi taller o por videollamada. Si no tienes charango, te presto uno el primer mes.</p></div>
+    <form id="clase">
+      <fieldset><legend>¿Tocaste antes?</legend><label><input type="radio" name="nivel" value="nunca toqué charango" checked><span>Nunca</span></label><label><input type="radio" name="nivel" value="ya toco un poco"><span>Un poco</span></label><label><input type="radio" name="nivel" value="ya toco y quiero mejorar mi repique"><span>Quiero repicar mejor</span></label></fieldset>
+      <fieldset><legend>¿Cómo?</legend><label><input type="radio" name="modo" value="en tu taller" data-precio="90" checked><span>En el taller, Bs 90</span></label><label><input type="radio" name="modo" value="por videollamada" data-precio="70"><span>Por videollamada, Bs 70</span></label></fieldset>
+      <blockquote id="mensaje"></blockquote>
+      <button type="submit" class="tocar">Copiar este mensaje</button><p id="copiado" role="status"></p>
+    </form>
+  </section>
+  <div class="aguayo" aria-hidden="true"></div>
+</main>
+<footer><p>Wara Siles, Cochabamba</p></footer>
+</body>
+</html>
