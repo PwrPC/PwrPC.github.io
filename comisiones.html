@@ -30,7 +30,7 @@
     </div>
     <div class="menu">
       <button type="button" class="menu-boton " aria-expanded="false" aria-controls="menu-3"><span>Contacto</span></button>
-      <ul id="menu-3" class="menu-lista"><li class="apagado">Correo, muy pronto</li><li class="linea" role="separator"></li><li><a href="comisiones.html#pedir">Pedir un sitio</a></li></ul>
+      <ul id="menu-3" class="menu-lista"><li><a href="mailto:Bl0ocky@icloud.com">Bl0ocky@icloud.com</a></li><li class="linea" role="separator"></li><li><a href="comisiones.html#pedir">Pedir un sitio</a></li></ul>
     </div>
   </nav>
   <time class="reloj" id="reloj"></time>
@@ -132,7 +132,7 @@
   <section id="pedir" class="ventana ventana-pedir" aria-labelledby="t-pedir">
     <div class="titulo-ventana"><a class="luz" href="index.html" aria-label="Volver a Inicio" title="Volver a Inicio"><i></i></a><button type="button" class="persiana" data-plegar aria-expanded="true" aria-label="Plegar o desplegar la ventana"><i></i></button><p>Mensaje nuevo</p></div>
     <div class="plegable"><div>
-      <form id="pedido" class="formulario" data-correo="">
+      <form id="pedido" class="formulario" data-correo="Bl0ocky@icloud.com">
         <h2 id="t-pedir"><img class="rotulo medio" src="titulos/pedir.svg" alt="Pide tu sitio" height="105"></h2>
         <p>Llena esto y el mensaje se escribe solo.</p>
         <label for="negocio">Tu nombre o negocio</label>
@@ -143,7 +143,7 @@
         <label for="idea">Qué necesitas</label>
         <textarea id="idea" rows="3" maxlength="500"></textarea>
         <div class="acciones">
-          <button class="pildora uva" type="submit" value="copiar">Copiar mensaje</button>
+          <button class="pildora" type="submit" value="copiar">Copiar mensaje</button><button class="pildora uva" type="submit" value="correo">Abrir correo</button>
         </div>
         <p id="resultado" class="nota" aria-live="polite"></p>
       </form>
