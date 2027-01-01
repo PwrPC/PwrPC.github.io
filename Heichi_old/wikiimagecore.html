@@ -304,18 +304,12 @@
       const magnify = capClone.querySelector('.magnify');
       if(magnify) magnify.remove();
 
-      capClone.querySelectorAll('a').forEach(a=>{
-        a.setAttribute('href', absolutizeUrl(a.getAttribute('href'), lang));
-        a.setAttribute('target', '_blank');
-        a.setAttribute('rel', 'noopener');
-      });
-
       return {
         title,
         lang,
         imgSrc: absolutizeUrl(img.getAttribute('src'), lang),
         imgAlt: img.getAttribute('alt') || title,
-        captionHtml: capClone.innerHTML.trim(),
+        caption: capClone.textContent.replace(/\s+/g, ' ').trim(),
         pageUrl: `https://${lang}.wikipedia.org/wiki/${encodeURIComponent(title.replace(/ /g, '_'))}`
       };
     }catch(e){
@@ -371,10 +365,15 @@
     imgEl.alt = result.imgAlt;
     imageWrap.appendChild(imgEl);
 
-    captionBox.innerHTML = '<span class="magnify">⤢</span>' + result.captionHtml;
+    captionBox.innerHTML = '<span class="magnify">⤢</span>';
+    captionBox.append(result.caption);
 
-    articleCredit.innerHTML =
-      'del artículo <a href="' + result.pageUrl + '" target="_blank" rel="noopener">' + result.title + '</a> (' + result.lang + ')';
+    const credito = document.createElement('a');
+    credito.href = result.pageUrl;
+    credito.target = '_blank';
+    credito.rel = 'noopener';
+    credito.textContent = result.title;
+    articleCredit.replaceChildren('del artículo ', credito, ` (${result.lang})`);
 
     sourceBtn.href = result.pageUrl;
     sourceBtn.removeAttribute('aria-disabled');
